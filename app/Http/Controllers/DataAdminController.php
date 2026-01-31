@@ -11,7 +11,6 @@ class DataAdminController extends Controller
 {
     public function index()
     {
-        // Ambil data ADMIN saja
         $admins = User::where('role', 'admin')
                         ->orderBy('created_at', 'desc')
                         ->paginate(10);
@@ -32,12 +31,6 @@ class DataAdminController extends Controller
         ]);
     }
     
-    public function create()
-    {
-        return view('admin.create-admin', [
-            'title' => 'Tambah Admin'
-        ]);
-    }
     
     public function store(Request $request)
     {
@@ -59,21 +52,10 @@ class DataAdminController extends Controller
             'noTelp' => $validated['noTelp'] ?? null,
             'role' => 'admin',
             'status' => 'active',
-            'email_verified_at' => now(), // Verifikasi otomatis untuk admin
+            'email_verified_at' => now(),
         ]);
         return redirect()->route('dataadmin')
             ->with('success', 'Admin berhasil ditambahkan');
     }
     
-    
-
-    
-    public function destroy($id)
-    {
-        $admin = User::findOrFail($id);
-        $admin->delete();
-        
-        return redirect()->route('dataadmin')
-            ->with('success', 'Admin berhasil dihapus');
-    }
 }

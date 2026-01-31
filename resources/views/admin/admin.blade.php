@@ -8,11 +8,6 @@
                 <div>
                     <h2 class="text-xl font-bold text-white">Data Admin</h2>
                 </div>
-                <div class="row-span-2 text-right">
-                    <a href="{{ route('dataadmin.create') }}" class="bg-green-600 px-4 py-2 rounded mb-4 inline-block hover:bg-green-700">
-                        Tambah Admin
-                    </a>
-                </div>
                 <div>
                 <p class="text-gray-400 text-sm mt-1">Total: {{ $admins->total() }} admin</p>
                 </div>
@@ -29,7 +24,6 @@
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">No. Telepon</th>
                             <th class="px6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Bergabung</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-700">
@@ -77,20 +71,6 @@
                                 @endif
                             </td>
                             <td>
-                            <form action="{{ route('dataadmin.destroy', $admin->id) }}" 
-                                method="POST" 
-                                class="inline"
-                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus admin ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" 
-                                        class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-md text-sm transition duration-200 shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 min-w-[80px]">
-                                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                    </svg>
-                                    Hapus
-                                </button>
-                            </form>
                             </td>
                         </tr>
                         @empty

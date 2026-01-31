@@ -71,12 +71,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/admin/profile', [AuthController::class, 'profile'])->name('profile');
     Route::get('/admin/profile/edit', [AuthController::class, 'editAdminProfile'])->name('admin.profile.edit');
-
-    Route::get('/dataadmin/create', [DataAdminController::class, 'create'])->name('dataadmin.create');
     Route::get('/dataadmin/{id}', [DataAdminController::class, 'show'])->name('dataadmin.show');
-    Route::get('/dataadmin', [DataAdminController::class, 'index'])->name('dataadmin'); // Ini TERAKHIR
+    Route::get('/dataadmin', [DataAdminController::class, 'index'])->name('dataadmin');
     Route::post('/dataadmin', [DataAdminController::class, 'store'])->name('dataadmin.store');
-    Route::delete('/dataadmin/{id}', [DataAdminController::class, 'destroy'])->name('dataadmin.destroy');
 
     Route::prefix('admin')->name('admin.')->group(function() {
     
